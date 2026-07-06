@@ -1,0 +1,38 @@
+.venv
+.env
+.secret
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.DS_Store
+.ruff_cache/
+dist/
+build/
+
+# HealthBench labeling worksheets contain conversation previews — keep local.
+# Only the *.manifest.yaml (IDs + labels) gets committed.
+*.local.yaml
+*.local.txt
+*.local.csv
+
+# Lock down healthbench_examples/: it may only ever contain .gitkeep and committed manifests.
+# Anything else (stray worksheets w/ HealthBench text) must NOT be committed.
+healthbench_examples/*
+!healthbench_examples/.gitkeep
+!healthbench_examples/*.manifest.yaml
+!healthbench_examples/*.md
+*.local.json
+*.local.md
+
+# audit evidence: don't commit the 60MB raw OpenAI source dumps (only the small per-record JSONs)
+evidence/.source_cache/
+.venv/
+failure_patterns/cache/
+failure_patterns/__pycache__/
+failure_patterns/results/
+
+# read-only vendored clones (tau-bench, etc.)
+external/
+
+# Generated leave-behind artifacts (do not commit)
+*.pdf
